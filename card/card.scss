@@ -1,0 +1,162 @@
+body {
+  background-color: #0e0e0e;
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+input[type="radio"] {
+  display: none;
+}
+
+.review-step {
+  background: #6C7BE4;
+  color: transparent;
+  font-size: 1.8rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 39px;
+  border: 1px solid #fff;
+  position: relative;
+
+  &::after {
+    color: #fff;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    border-radius: 10px;
+    width: 38px;
+    height: 39px;
+    border: 1px solid #fff;
+    background: #6C7BE4;
+    content: "";
+  }
+}
+
+#card1:checked ~ .reviews-section .review-step::after {
+  content: "1";
+}
+#card2:checked ~ .reviews-section .review-step::after {
+  content: "2";
+}
+#card3:checked ~ .reviews-section .review-step::after {
+  content: "3";
+}
+
+.review-company {
+  font-size: 2.3rem;
+  font-weight: 500;
+}
+
+.reviewer-name {
+  font-size: larger;
+  font-weight: 400;
+}
+
+.reviewer-role {
+  color: #626262;
+}
+
+.review-nav-btn {
+  cursor: pointer;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000 !important;
+
+  &.prev {
+    background: #34383E !important;
+  }
+  &.next {
+    background: #F4F4F4 !important;
+  }
+}
+
+.carousel-right {
+  position: relative;
+}
+
+.review-card {
+  background: #34383E;
+  border-radius: 20px;
+  min-width: 610px;
+  max-width: 650px;
+  min-height: 402px;
+  box-shadow: 0 20px 0 #2D3036, 0 40px 0 #24272B;
+  z-index: 1;
+  display: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(90deg, #6C7BE4, #F6E96B, #F6B36B);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+  }
+
+  @media screen and (max-width: 1024px) {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  @media screen and (max-width: 768px) {
+    min-height: 300px;
+  }
+}
+
+.testimonial-index {
+  font-size: small;
+  color: #ccc;
+}
+
+.testimonial-text {
+  color: #CBCBCB;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 2.5rem;
+}
+
+.testimonial-logo img {
+  max-width: 100px;
+}
+
+/* Show card based on checked radio */
+#card1:checked ~ .reviews-section .card1,
+#card2:checked ~ .reviews-section .card2,
+#card3:checked ~ .reviews-section .card3 {
+  display: block;
+}
+
+/* Nav Set visibility control */
+.nav-set {
+  display: none;
+}
+
+#card1:checked ~ .reviews-section .card1-nav {
+  display: flex;
+}
+#card2:checked ~ .reviews-section .card2-nav {
+  display: flex;
+}
+#card3:checked ~ .reviews-section .card3-nav {
+  display: flex;
+}
